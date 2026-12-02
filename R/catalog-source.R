@@ -222,6 +222,7 @@ catalog_json <- function(catalog) {
 }
 
 write_catalog <- function(packages, path, inventory = list(), tombstones = NULL) {
+  packages <- apply_bundled_document_policy(packages)
   names <- vapply(packages, function(p) p$name, character(1))
   if (anyDuplicated(names)) abort_cttir("Catalog package identities are duplicated.", "cttir_catalog_corrupt")
   packages <- packages[order(names, method = "radix")]
