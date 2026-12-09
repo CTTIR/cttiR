@@ -6,6 +6,22 @@ authors:
 - family-names: 'Heller'
   given-names: 'Raban'
   affiliation: Ulm University
+- family-names: Hube
+  given-names: Philipp
+- family-names: Bauer
+  given-names: Andreas
+- family-names: Forstmeier
+  given-names: Vinzent
+- family-names: Ring
+  given-names: Matthias
+- family-names: Haupt
+  given-names: Julian
+- family-names: Riesner
+  given-names: Hans-Joachim
+- family-names: Franke
+  given-names: Axel
+- family-names: Achatz
+  given-names: Gerhard
 version: 0.2.0
 doi: 10.5281/zenodo.24426404
 repository-code: https://github.com/CTTIR/cttiR
