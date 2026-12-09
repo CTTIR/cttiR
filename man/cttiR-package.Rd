@@ -51,11 +51,19 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University) [copyright holder]
 
 Authors:
 \itemize{
-  \item R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+  \item R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University) [copyright holder]
+  \item Philipp Hube
+  \item Andreas Bauer
+  \item Vinzent Forstmeier
+  \item Matthias Ring
+  \item Julian Haupt
+  \item Hans-Joachim Riesner
+  \item Axel Franke
+  \item Gerhard Achatz
 }
 
 }
