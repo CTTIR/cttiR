@@ -12,6 +12,7 @@ reference:
       - validate_config
       - validate_spec
       - check_analysis_data
+      - hsi_plan
   - title: Synthetic study workflow
     desc: Declare, compile, analyse and render the strict synthetic association and paired studies.
     contents:

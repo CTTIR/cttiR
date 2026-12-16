@@ -159,6 +159,27 @@ only suggest unset fields (recorded as `inferred` decisions); explicit options
 always win, and nothing is approved by inference. Biological modalities list
 Bioconductor and Seurat capabilities; clinical tabular goals never route there.
 
+### Optional hyperspectral review
+
+With the versioned hyperloom contract installed, pass an indexed
+hypervideoR source to `hsi_plan()` for an explicit local preview. The
+preview compares the relevant installed package versions, backend links
+and fingerprints with any supplied capability snapshot.
+
+```r
+inspection <- cttiR::hsi_plan(descriptor, operation = "inspect")
+recording <- cttiR::hsi_plan(descriptor, operation = "recorded")
+review <- cttiR::hsi_plan(descriptor, operation = "static",
+                           slot = 1L, target_nm = 970)
+review$missing
+```
+
+A scan with unresolved quantity evidence can still be inspected. A missing
+native band or acquisition warning blocks the corresponding quantitative
+proposal. Recorded playback needs an ordered acquisition clock. The preview
+does not authorise calls, open hardware or promote the specialist candidate.
+General project routing continues to use the approval registry independently.
+
 ## Knowledge catalog and approvals
 
 ```r
