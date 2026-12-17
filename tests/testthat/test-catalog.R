@@ -87,7 +87,7 @@ test_that("reassignment and conditional writes cannot retain verified callables"
 
 test_that("reindexed bundled evidence retains the previous immutable snapshot", {
   current <- resolve_catalog()
-  previous <- catalog_snapshot("8e5a591daa5b55552bc7ca52a659fe422ec369aeab19f87adf9de60f94971788")
+  previous <- catalog_snapshot("342a12802241d50fda161785c900e105e15769a8bc6205ced0c7dc9a08927635")
   expect_false(identical(current$content_id, previous$content_id))
   expect_true(all(vapply(current$packages, function(x) identical(x$static_assignment_version, 2L), logical(1))))
   expect_true(all(vapply(previous$packages, function(x) is.null(x$static_assignment_version), logical(1))))

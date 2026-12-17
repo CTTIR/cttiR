@@ -42,7 +42,7 @@ test_that("older catalog pins require explicit local refresh for workflowr migra
   skip_on_cran()
   withr::local_options(cttiR.catalog_dir = tempfile("unused-catalog-"))
   spec <- default_spec("Older", "methods", "Describe measurements", "older")
-  spec$provenance$catalog_id <- "92627577cce4722d0673e6c5a71773b0a8b35d6dbd9e38f6bd7b959972a9e67c"
+  spec$provenance$catalog_id <- "9f772501704ed505692b861a73506ae6e2f92f1a8d2aee5877535b4f28b4697f"
   options <- list(workflow = list(reporting = "workflowr", git = TRUE))
   expect_error(sync_spec(spec, NULL, options), "lacks complete workflowr")
   options$knowledge <- list(refresh = TRUE)

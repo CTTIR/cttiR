@@ -1,5 +1,10 @@
 # cttiR 0.2.0
 
+* Updated historical catalog test pins to the distributed snapshots after the
+  bundled document policy update, preserving API and approval comparisons.
+  Regression tests verify that structural approvals stay pending while their
+  required DESCRIPTION evidence is omitted from the bundled distribution.
+
 * Integrated the experimental local adviser and its non-executing analysis-plan
   view while retaining the current runtime verification and input guards.
 * Added explicit independent two-group synthetic study planning and Welch

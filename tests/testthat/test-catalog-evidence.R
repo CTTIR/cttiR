@@ -165,8 +165,8 @@ test_that("historical snapshots without approval or object evidence remain reada
   withr::local_options(cttiR.catalog_dir = file.path(new_parent(), "store"))
   # These immutable snapshots predate workflow approvals and object evidence.
   # Later history entries deliberately retain their own approved revisions.
-  legacy <- c("5fc141ceb69a995a4e10fd91c7a6e29748ab17a8d3a9f7e97d25a2e7964c0464",
-    "8e5a591daa5b55552bc7ca52a659fe422ec369aeab19f87adf9de60f94971788",
+  legacy <- c("5f9396aa393a85ae665ba0fb55dbb18668cdd6c2e9cd3a5acca71c5c0cb265cc",
+    "342a12802241d50fda161785c900e105e15769a8bc6205ced0c7dc9a08927635",
     "b0012136be1f85f1104ab1ecb1c87ad644b28e3b19a40c43bc4e043e53b04f5a")
   for (id in legacy) {
     catalog <- catalog_snapshot(id)
@@ -182,7 +182,7 @@ test_that("historical snapshots without approval or object evidence remain reada
 
 
 test_that("archived approved catalogs keep their own approval evidence", {
-  id <- "b726a5f47357c4c3e362edba018afe3e5e72b3cfeec53b0ca5653b8fceac2bb9"
+  id <- "0112f1e81fb61616db0526da8056dea12dd1f4b8d92c224e3543f71fa98b123f"
   withr::local_options(cttiR.catalog_dir = file.path(new_parent(), "store"))
   old <- catalog_snapshot(id)
   expect_identical(old$content_id, id)

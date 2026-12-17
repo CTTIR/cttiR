@@ -32,7 +32,7 @@ test_that("workflowr requires its root and supports the reviewed scheduler", {
 })
 
 test_that("the prior catalog remains usable and cannot silently enable workflowr", {
-  old_id <- "92627577cce4722d0673e6c5a71773b0a8b35d6dbd9e38f6bd7b959972a9e67c"
+  old_id <- "9f772501704ed505692b861a73506ae6e2f92f1a8d2aee5877535b4f28b4697f"
   catalog <- catalog_snapshot(old_id)
   expect_identical(catalog$content_id, old_id)
   spec <- default_spec("Historical", "methods", "Describe measurements", "historical")

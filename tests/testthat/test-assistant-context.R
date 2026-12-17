@@ -37,7 +37,7 @@ test_that("context discloses unavailable APIs, approval and instruction gaps", {
 test_that("retrieval keeps source hashes separate from stored-text hashes", {
   withr::local_options(cttiR.catalog_dir = tempfile("unused-catalog-"))
   local({
-    historical <- catalog_snapshot("031ca5226128b5a69a347bb775e545c9ab41eba64557b1caf623c4c5a8fc515f")
+    historical <- catalog_snapshot("37ffd87ebffa2cabb5df7fe8d55c0c7b7a91b2ac50b17ed970bbb8b86ac7dc2a")
     testthat::local_mocked_bindings(resolve_catalog = function(...) historical)
     missing <- assistant_context("Explain brainwritR::topic_for", approved_only = FALSE)
     expect_identical(missing$gaps[[1]]$reason, "reference_text_not_stored")
