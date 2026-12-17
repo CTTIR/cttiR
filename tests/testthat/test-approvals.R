@@ -425,7 +425,10 @@ test_that("KB-006 names an unavailable pinned snapshot instead of substituting s
   update()
   unlink(file.path(f$store, "snapshots", pin), recursive = TRUE)
   result <- audit_kb_approvals(kb_context(p$path))
-  expect_identical(result$status, "warning")
+  expect_identical(result$status, "fail")
+  expect_setequal(unlist(result$evidence$incomplete), c(
+    "cellspecR:1.0.0:cell_structure:89194a30c77d",
+    "gatekeepR:1.0.0:cell_structure:363c713489cd"))
   expect_match(result$message, paste("pinned catalog snapshot", pin, "is unavailable"), fixed = TRUE)
   expect_match(result$message, paste("computed against the active catalog", resolve_catalog()$content_id), fixed = TRUE)
   expect_identical(result$evidence$pinned_catalog$pin, pin)
@@ -434,6 +437,9 @@ test_that("KB-006 names an unavailable pinned snapshot instead of substituting s
 
 test_that("KB-006 reports stored and indexed documentation instead of claiming complete coverage", {
   withr::local_options(cttiR.catalog_dir = file.path(new_parent(), "store"))
+  # Use the complete snapshot preceding the two pending structural reviews.
+  catalog <- catalog_snapshot("fac5463d56def2f579f4b1b2d7231c159c0fb319e25e6919cd6b3d6d0468cd82")
+  local_mocked_bindings(resolve_catalog = function(path = NULL) catalog)
   result <- audit_kb_approvals(kb_context())
   docs <- result$evidence$documentation
   # Vignettes are part of the required corpus (spec 30): a missing source warns.
@@ -457,7 +463,8 @@ test_that("KB-006 reports stored and indexed documentation instead of claiming c
 
 test_that("KB-006 fails when a standard workflow capability has no valid approval", {
   withr::local_options(cttiR.catalog_dir = file.path(new_parent(), "store"))
-  catalog <- resolve_catalog()
+  catalog <- catalog_snapshot("fac5463d56def2f579f4b1b2d7231c159c0fb319e25e6919cd6b3d6d0468cd82")
+  local_mocked_bindings(resolve_catalog = function(path = NULL) catalog)
   baseline <- audit_kb_approvals(kb_context())
   expect_identical(baseline$evidence$standard_without_approval, list())
   expect_gte(baseline$evidence$standard_capabilities, 15L)
@@ -482,7 +489,20 @@ test_that("bundled decisions are role-specific and cite fixtures that exercise t
   decisions <- validate_approvals(read_document(resource_file("extdata", "approvals.json")))
   catalog <- read_bundled_catalog()
   records <- stats::setNames(catalog$packages, vapply(catalog$packages, function(p) p$name, character(1)))
-  for (d in decisions) expect_identical(approval_coverage(records[[d$package]], d)$state, "complete", info = d$approval_id)
+  pending <- character()
+  for (d in decisions) {
+    coverage <- approval_coverage(records[[d$package]], d)
+    if (d$package %in% c("cellspecR", "gatekeepR") && d$role == "cell_structure") {
+      expect_identical(coverage$state, "incomplete", info = d$approval_id)
+      expect_identical(coverage$missing$documents, list("DESCRIPTION"))
+      expect_true(all(lengths(coverage$missing[names(coverage$missing) != "documents"]) == 0L))
+      expect_identical(effective_approvals(records[[d$package]])[[d$approval_id]]$status, "pending")
+      pending <- c(pending, d$package)
+    } else {
+      expect_identical(coverage$state, "complete", info = d$approval_id)
+    }
+  }
+  expect_setequal(pending, c("cellspecR", "gatekeepR"))
   ids <- vapply(decisions, function(d) d$approval_id, character(1))
   by_id <- stats::setNames(decisions, ids)
   callables <- function(id) unlist(by_id[[id]]$required_callables)

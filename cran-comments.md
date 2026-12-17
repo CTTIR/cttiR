@@ -4,18 +4,18 @@ This is a new submission: cttiR 0.2.0.
 
 ## Test environments
 
-* Local: Ubuntu Linux (x86_64), R 4.6.2, 16 December 2026 (UTC):
-  full `R CMD check --as-cran` on the built source tarball, including
-  examples, tests, rebuilt vignettes and PDF/HTML manuals; 0 errors,
-  0 warnings and the incoming note described below. The seven affected
-  catalog and workflow test files also pass with `NOT_CRAN=true`.
-* Local: macOS (aarch64-apple-darwin), R 4.6.1, 14 November 2026:
-  full `R CMD check --as-cran` on the built source tarball, including
-  PDF manual compilation with TinyTeX (TeX Live 2026) and HTML manual
-  validation. This supersedes the earlier local check environment.
-* GitHub Actions (r-lib/actions v2, `--as-cran`): macos-latest (R release),
-  windows-latest (R release), ubuntu-latest (R devel, R release with all
-  Suggests, R oldrel-1).
+* Local: Ubuntu 26.04.1 LTS (x86_64), R 4.6.2, 17 December 2026 (UTC):
+  full `R CMD build` and `R CMD check --as-cran` on the source tarball,
+  including examples, tests, rebuilt vignettes and PDF/HTML manuals.
+  The archive tests pass 2,546 assertions with 46 CRAN-mode skips and
+  no failures or warnings.
+* The approval, audit, offline, refresh and suite regressions were also
+  run with `NOT_CRAN=true`: 1,172 assertions pass without failures,
+  errors or warnings. The earlier affected catalogue and workflow
+  regressions also passed with `NOT_CRAN=true`.
+* The repository's native CI matrix covers macOS and Windows R release,
+  and Ubuntu R devel, release with all Suggests, and oldrel-1.
+  Its revision-specific results are tracked in the repository checks.
 
 ## R CMD check results
 

@@ -80,8 +80,7 @@ test_that("default audit leaves project, catalog store and runtime state byte-id
   report <- audit(p$path)
   expect_identical(list(project = tree_state(p$path), store = tree_state(f$store), runtime = tree_state(runtime)), before)
   expect_s3_class(report, "cttir_audit")
-  expect_false(report$overall_status %in% c("fail", "not_tested"))
-  expect_true(all(report$checks$status[report$checks$required] %in% c("pass", "not_applicable")))
+  expect_distributed_approval_failure(report)
   expect_false(any(c("writes_temp_files", "writes_reports", "applies_repairs", "local_http_metadata") %in% report$effects))
   expect_equal(report$checks$status[report$checks$id == "KB-003"], "pass")
   expect_length(report$repairs, 0L)
@@ -399,7 +398,7 @@ test_that("a corrupt active pointer is repointed to the last verified manifest u
   record <- repaired$repairs[[1]]
   expect_equal(record$status, "applied")
   expect_equal(record$recheck[["KB-001"]], "pass")
-  expect_equal(repaired$overall_status, "warning")
+  expect_distributed_approval_failure(repaired)
   expect_equal(current_catalog_manifest()$manifest_id, second$new_id)
   after <- tree_state(f$store)
   unchanged <- setdiff(names(before), "active.json")

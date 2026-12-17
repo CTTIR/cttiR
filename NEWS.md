@@ -1,5 +1,9 @@
 # cttiR 0.2.0
 
+* Keep distributed-catalogue audit regressions explicit about the two pending
+  structural reviews, and verify that catalogue refresh cannot execute the
+  separate installed hyperspectral contract.
+
 * Updated historical catalog test pins to the distributed snapshots after the
   bundled document policy update, preserving API and approval comparisons.
   Regression tests verify that structural approvals stay pending while their

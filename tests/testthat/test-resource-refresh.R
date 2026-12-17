@@ -25,6 +25,11 @@ resource_only_fixture <- function(env = parent.frame()) {
 test_that("remote refresh updates observations, reports impacts and preserves curation", {
   skip_on_cran()
   f <- resource_only_fixture()
+  contract_calls <- 0L
+  local_mocked_bindings(hsi_installed_matrix = function(...) {
+    contract_calls <<- contract_calls + 1L
+    stop("Catalogue refresh must not execute the installed hyperspectral contract.")
+  })
   cran <- bundled_stanzas("CRAN")
   cran$Seurat[["Version"]] <- "9.0.0"
   cran$Seurat[["License"]] <- "GPL-3"
@@ -63,6 +68,7 @@ test_that("remote refresh updates observations, reports impacts and preserves cu
   fns <- Filter(is.function, mget(ls(asNamespace("cttiR"), all.names = TRUE), envir = asNamespace("cttiR")))
   symbols <- unique(unlist(lapply(fns, function(fn) all.names(body(fn)))))
   expect_false(any(c("install.packages", "BiocManager", "sys.source") %in% symbols))
+  expect_identical(contract_calls, 0L)
 })
 
 test_that("absence from an index is lifecycle evidence and a renamed package stays new", {

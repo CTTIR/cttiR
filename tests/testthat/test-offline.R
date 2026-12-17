@@ -63,7 +63,7 @@ test_that("core workflows complete offline with zero network attempts", {
   expect_s3_class(packages(), "data.frame")
   expect_gt(nrow(resources(limit = 5L)), 0L)
   report <- audit(p$path)
-  expect_false(report$overall_status %in% c("fail", "not_tested"))
+  expect_distributed_approval_failure(report)
   expect_s3_class(doctor(p$path), "cttir_audit")
   expect_equal(setup(dry_run = TRUE)$state, "planned")
   blocked <- setup(model = "qwen2.5-coder:1.5b", offline = TRUE)
