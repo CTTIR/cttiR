@@ -44,10 +44,11 @@ stage_packages <- c("dplyr", "nlme", "survival", "broom", "broom.mixed", "DescrT
 has_stage_packages <- all(vapply(stage_packages, requireNamespace, logical(1), quietly = TRUE))
 ```
 
-Every project receives a useful workflow from the same three inputs, whether or
-not a CTTIR specialist package fits. This vignette shows how cttiR chooses the
-profile, what the generated standard workflow contains, and which explicit steps
-stand between a scaffold and a study-data analysis.
+For each project, a workflow is derived from the same three inputs,
+irrespective of the availability of a suitable CTTIR specialist package. We
+describe how cttiR selects the profile, which steps the standard workflow
+comprises and which additional steps are required before the study data can be
+analysed.
 
 The preferred DescrTab2 2.1.16 backend is archived on CRAN. Choose
 `options = list(workflow = list(table_backend = "none"))` when creating a project
@@ -82,10 +83,10 @@ vapply(p$readiness$workflow$stages, function(x) paste(x$stage, x$capability, x$s
 p$readiness$blockers
 ```
 
-Goal keywords only suggest unset analysis fields (here the explanatory aim); the
-suggestion is stored as an `inferred` decision and never approves anything.
-Outcome family, unit structure, variables and estimands remain unknown until
-you record them.
+Keywords in the goal are used only to suggest values for unspecified analysis
+fields (in this case, the explanatory aim). Here, the suggestion is stored as
+an `inferred` decision and never approves anything. Outcome family, unit
+structure, variables and estimands remain unknown until you record them.
 
 ```{r decisions}
 Filter(function(d) d$origin == "inferred", p$spec$decisions)[[1]][c("field", "reason")]

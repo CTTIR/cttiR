@@ -56,11 +56,11 @@ report
 head(as.data.frame(report)[, c("id", "status", "message")], 10)
 ```
 
-The default audit reads metadata only. It never opens referenced datasets,
-runs study pipelines, installs dependencies, starts services or contacts a
-network. The `integration` scope opts into temporary synthetic projects and an
-isolated catalog fixture; `live = TRUE` additionally allows a bounded probe of an
-already running owned local model.
+By default, the audit is restricted to metadata. It never opens referenced
+datasets, runs study pipelines, installs dependencies, starts services or
+contacts a network. The `integration` scope opts into temporary synthetic
+projects and an isolated catalog fixture; `live = TRUE` additionally allows a
+bounded probe of an already running owned local model.
 
 `RES-008` compares every required and optional dependency pin with installed
 version metadata, including CRAN interoperability packages. In renv mode it reads
@@ -90,9 +90,9 @@ repaired$overall_status
 file.exists(file.path(p$path, "code", "validate_project.R"))
 ```
 
-`audit(strict = TRUE)` raises `cttir_audit_failed` after writing any requested
-reports when a required check fails or stays unverified; the condition carries
-the full report for CI use.
+If a required check fails or remains unverified, `audit(strict = TRUE)` raises
+`cttir_audit_failed` after writing any requested reports. The condition
+includes the complete report for CI use.
 
 ## Readiness levels
 
@@ -169,16 +169,17 @@ runtime preserved every input token. Earlier planner evaluations remain
 historical development evidence and do not qualify the new policy.
 
 Planner benchmark reports separate post-grounding scores from the capability
-claims present before keyword filtering, and retain the removed IDs in exported
-rows. With diagnostic `keep_raw = TRUE`, parseable raw capability arrays are
-also scored against the case's gold capabilities, including rejected attempts.
-Missing, malformed or truncated raw replies remain unscored; the report gives
-the number of scored attempts so absent diagnostics cannot masquerade as a
-zero unsupported-claim rate. The first-attempt rejection rate excludes cases
-where no model request was made. These additional diagnostics do not replace
-or relax any pre-registered threshold. Historical comparison results and
-representative failures are bundled in `benchmarks/planner-review-history.json`;
-the old compact reports cannot recover all pre-grounding claims.
+claims present before keyword filtering, and retain the removed IDs in
+exported rows. With diagnostic `keep_raw = TRUE`, parseable raw capability
+arrays are also scored against the case's gold capabilities, including
+rejected attempts. Missing, malformed or truncated raw replies remain
+unscored. The number of scored attempts is reported to distinguish an absence
+of diagnostic information from an unsupported-claim rate of zero. The
+first-attempt rejection rate excludes cases where no model request was made.
+These additional diagnostics do not replace or relax any pre-registered
+threshold. Historical comparison results and representative failures are
+bundled in `benchmarks/planner-review-history.json`; the old compact reports
+cannot recover all pre-grounding claims.
 
 Accepted local planning stores the model identity, digest, qualification, prompt
 version and request options in the specification and project lock. Replay uses
@@ -292,11 +293,12 @@ cttiR::runtime_stop(expected = shutdown$expected,
   dry_run = FALSE, consent = TRUE)
 ```
 
-Storage inventory covers model downloads, runtime archives, blobs and retained manifests, excluding
-runtime libraries and logs from its byte total. Cleanup protects all retained
-release pins, model blobs and unrelated files. It rechecks selected hashes under
-the setup lock and records removals. Shutdown rechecks process ownership and
-creation time, sends a graceful signal only to that process and preserves all
-files. A `stopping` result reports that the process remained alive after five
-seconds; it does not claim that all resources were released. No package hook
-starts, stops or downloads a runtime or model.
+The storage inventory comprises model downloads, runtime archives, blobs and
+retained manifests. Runtime libraries and logs are excluded from the total
+number of bytes. Cleanup protects all retained release pins, model blobs and
+unrelated files. It rechecks selected hashes under the setup lock and records
+removals. Shutdown rechecks process ownership and creation time, sends a
+graceful signal only to that process and preserves all files. A `stopping`
+result reports that the process remained alive after five seconds; it does not
+claim that all resources were released. No package hook starts, stops or
+downloads a runtime or model.

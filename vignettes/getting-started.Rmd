@@ -42,10 +42,11 @@ old_catalog_option <- getOption("cttiR.catalog_dir")
 options(cttiR.catalog_dir = file.path(example_root, "catalog"))
 ```
 
-cttiR creates a scaffold from a name, research type and goal. The current
-implementation records unresolved scientific decisions and provides a reviewed
-layout adaptation, catalog evidence and transactional maintenance. It does not
-yet implement the complete research workflow or confer scientific approval.
+In cttiR, a project scaffold is generated from the project name, the type of
+research and the stated goal. The current implementation records unresolved
+scientific decisions and provides a reviewed layout adaptation, catalog
+evidence and transactional maintenance. It does not yet implement the complete
+research workflow or confer scientific approval.
 
 ## Start with three inputs
 
@@ -120,10 +121,11 @@ applied <- cttiR::sync(
 applied$state
 ```
 
-The language setting is metadata; it does not promise that every generated page
-or interface message is translated. User-owned analysis/manuscript files are
-preserved. Edited managed files cause a conflict. Applied changes have backups and
-a journal, but a multi-file update is not one atomic filesystem operation.
+The language setting is recorded as metadata. It does not guarantee
+translation of every generated page or interface message. User-owned
+analysis/manuscript files are preserved. Edited managed files cause a
+conflict. Applied changes have backups and a journal, but a multi-file update
+is not one atomic filesystem operation.
 
 ## Record analysis mappings without running a model
 
@@ -205,11 +207,11 @@ data_check[c("state", "rows_total", "rows_complete", "issues", "executable")]
 stopifnot(data_check$state == "passed", !data_check$executable)
 ```
 
-A passed result covers only the listed structural checks. It does not establish
-independence, unit correctness, rank, model assumptions, adequate sample size,
-causal identification or scientific approval. Survival checks currently target
-positive follow-up times with explicit right-censoring codes; more complex event
-processes require a different adapter.
+A passed result covers only the listed structural checks. It does not
+establish independence, unit correctness, rank, model assumptions, adequate
+sample size, causal identification or scientific approval. The current
+survival checks require positive follow-up times and explicit codes for right
+censoring. More complex event processes require a different adapter.
 
 ## Query evidence without approving a workflow
 
@@ -352,10 +354,11 @@ cttiR::configure(p$path)
 cttiR::setup(dry_run = TRUE)
 ```
 
-Runtime setup is explicit. The live-tested installer currently targets Linux
-x86_64 and verifies the pinned Ollama runtime and local model. Offline setup
-never acquires software or pulls a model. A successful inference probe is not a
-qualified workflow planner. No CRAN submission is performed by these functions.
+The runtime must be set up explicitly. The live-tested installer currently
+targets Linux x86_64 and verifies the pinned Ollama runtime and local model.
+Offline setup never acquires software or pulls a model. A successful inference
+probe is not a qualified workflow planner. No CRAN submission is performed by
+these functions.
 
 ```{r cleanup, include=FALSE}
 options(cttiR.catalog_dir = old_catalog_option)

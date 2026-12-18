@@ -40,11 +40,11 @@ dir.create(example_root)
 old_options <- options(cttiR.catalog_dir = file.path(example_root, "catalog"), cttiR.sources = NULL)
 ```
 
-cttiR ships an immutable, revision-scoped knowledge catalog. It records public
-exports, statically resolved signatures, S3/S4/S7 declarations, documentation
-inventories and reviewed **workflow approvals** for exact package revisions.
-Generated project code may call only APIs covered by an approval of the
-revision the project pins.
+The immutable knowledge catalog supplied with cttiR refers to a specific
+revision. It records public exports, statically resolved signatures, S3/S4/S7
+declarations, documentation inventories and reviewed **workflow approvals**
+for exact package revisions. Generated project code may call only APIs covered
+by an approval of the revision the project pins.
 
 ## What is cataloged
 
@@ -132,9 +132,9 @@ applied <- cttiR::update(mode = "remote")
 cttiR::rollback_knowledge(applied$previous_id, dry_run = TRUE)
 ```
 
-A refreshed revision whose source differs from an approved one keeps no
-approval until it is reviewed; `approval_diff` reports such invalidations.
-Removed exports never fall back to older bundled revisions.
+If the source changes on refresh, the previous approval lapses until the new
+revision has been reviewed. The field `approval_diff` reports such
+invalidations. Removed exports never fall back to older bundled revisions.
 
 ```{r cleanup, include=FALSE}
 options(old_options)

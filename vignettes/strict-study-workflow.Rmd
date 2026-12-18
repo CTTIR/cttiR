@@ -35,12 +35,12 @@ resource_files:
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-This walkthrough uses the bounded synthetic association recipe. It requires
-independent observations, a continuous outcome and exposure, and explicit units.
-It estimates an association, not a treatment effect. Paired, clustered,
-longitudinal and survival designs require other recipes and are not admitted by
-this contract. Unique observation IDs prevent accidental duplication; they do
-not establish that observations are independent.
+The bounded synthetic association recipe is illustrated here. Its application
+requires independent observations, a continuous outcome and exposure, and
+explicit units. It estimates an association, not a treatment effect. Paired,
+clustered, longitudinal and survival designs require other recipes and are not
+admitted by this contract. Unique observation IDs prevent accidental
+duplication; they do not establish that observations are independent.
 
 ## Declare the question and data
 
@@ -96,11 +96,11 @@ and scientific assumptions still need review.
 
 ## Compile, analyze and render
 
-The following steps are explicit and are not run while this vignette builds.
-Provision an installed external library containing cttiR, reflowR with the strict
-composition API, workflowr and their dependencies. `study_dependency_lock()`
-records the installed R and dependency versions; it does not install packages or
-prove their acquisition origins.
+The following steps must be run explicitly. They are not executed during the
+vignette build. Provision an installed external library containing cttiR,
+reflowR with the strict composition API, workflowr and their dependencies.
+`study_dependency_lock()` records the installed R and dependency versions; it
+does not install packages or prove their acquisition origins.
 
 Compilation creates a separate Git repository and stages only the generated
 analysis Rmd templates. It creates no commit and stages no study data or results.

@@ -35,10 +35,11 @@ resource_files:
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-This example estimates the mean within-pair change between two occasions.
-The recipe matches observations by identifier, fixes the direction as after
-minus before and performs a two-sided t test on the differences. It accepts
-synthetic data only. A before-after contrast does not identify a treatment effect.
+The quantity of interest in this example is the mean within-pair change
+between two occasions. The recipe matches observations by identifier, fixes
+the direction as after minus before and performs a two-sided t test on the
+differences. It accepts synthetic data only. A before-after contrast does not
+identify a treatment effect.
 
 ## Generate complete pairs
 
@@ -91,13 +92,14 @@ result$coefficients
 c(pairs = result$n_pairs, rows = result$n, degrees_of_freedom = result$df_residual)
 ```
 
-The estimate and confidence interval use followup minus baseline in mmHg.
-The two-sided null is a population mean difference of zero. The data-generating
-mean of -3 is known for this simulation; an individual sample need not reproduce
-it exactly. The t inference requires an appropriate distribution of independent
-within-pair differences. Inspect the difference distribution and its normal
-quantile plot, and retain scientific review as pending. These checks do not
-establish clinical importance or a causal effect.
+The estimate and its confidence interval refer to the difference between
+follow-up and baseline in mmHg, calculated as follow-up minus baseline. The
+two-sided null is a population mean difference of zero. The data-generating
+mean of -3 is known for this simulation; an individual sample need not
+reproduce it exactly. The t inference requires an appropriate distribution of
+independent within-pair differences. Inspect the difference distribution and
+its normal quantile plot, and retain scientific review as pending. These
+checks do not establish clinical importance or a causal effect.
 
 ## Create the reproducible project
 
