@@ -1,5 +1,7 @@
 # cttiR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="man/figures/logo-with-name-dark.png" /><img src="man/figures/logo-with-name.png" align="right" alt="cttiR logo" width="120" height="139" /></picture>
 
+Package maintainer R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))
+
 
 Zenodo DOI reserved for the release: `10.5281/zenodo.24426404` (not yet published).
 
